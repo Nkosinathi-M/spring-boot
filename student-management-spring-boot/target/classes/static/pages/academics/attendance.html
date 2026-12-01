@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance - Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/global.css" />
+    <link rel="stylesheet" href="../../css/academics.css" />
+  </head>
+
+  <body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo"><span>S</span></div>
+        <div class="sidebar__brand-text">
+          <span class="sidebar__brand-name">SMS</span>
+          <span class="sidebar__brand-sub">Management System</span>
+        </div>
+      </div>
+      <div class="sidebar__school-selector">
+        <span class="material-symbols-rounded sidebar__school-icon">school</span>
+        <span class="sidebar__school-name">Greenfield Academy</span>
+        <span class="material-symbols-rounded sidebar__school-icon">unfold_more</span>
+      </div>
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">Main</span>
+          <a href="../dashboard/dashboard.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">dashboard</span>
+            <span class="sidebar__nav-label">Dashboard</span>
+          </a>
+        </div>
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">People</span>
+          <a href="../students/students.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">groups</span>
+            <span class="sidebar__nav-label">Students</span>
+          </a>
+        </div>
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">Academics</span>
+          <a href="../courses/course.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">menu_book</span>
+            <span class="sidebar__nav-label">Courses</span>
+          </a>
+          <a href="assignment.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">assignment</span>
+            <span class="sidebar__nav-label">Assignments</span>
+          </a>
+          <a href="attendance.html" class="sidebar__nav-link active">
+            <span class="material-symbols-rounded sidebar__nav-icon">fact_check</span>
+            <span class="sidebar__nav-label">Attendance</span>
+          </a>
+          <a href="results.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">bar_chart</span>
+            <span class="sidebar__nav-label">Results</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__footer-links">
+          <a href="../account/setting.html" class="sidebar__footer-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">settings</span>
+            <span>Settings</span>
+          </a>
+          <a href="#" class="sidebar__footer-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">help</span>
+            <span>Help &amp; Support</span>
+          </a>
+        </div>
+        <div class="sidebar__user">
+          <div class="sidebar__user-avatar">AD</div>
+          <div class="sidebar__user-info">
+            <div class="sidebar__user-name">Admin User</div>
+            <div class="sidebar__user-role">Administrator</div>
+          </div>
+          <span class="material-symbols-rounded" style="font-size:18px;color:var(--clr-text-muted);">more_vert</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="app-main">
+      <header class="topnav">
+        <button class="topnav__menu-btn" id="menuBtn" aria-label="Toggle sidebar">
+          <span class="material-symbols-rounded">menu</span>
+        </button>
+        <div class="topnav__left">
+          <nav class="topnav__breadcrumb" aria-label="Breadcrumb">
+            <a href="../dashboard/dashboard.html">Home</a>
+            <span class="topnav__breadcrumb-sep material-symbols-rounded" style="font-size:14px;">chevron_right</span>
+            <span>Attendance</span>
+          </nav>
+          <h1 class="topnav__page-title">Attendance</h1>
+        </div>
+        <div class="topnav__right">
+          <div class="topnav__search">
+            <span class="material-symbols-rounded topnav__search-icon">search</span>
+            <input type="search" class="topnav__search-input" placeholder="Search…" />
+          </div>
+          <select class="topnav__year-selector">
+            <option>2025 / 2026</option>
+            <option>2024 / 2025</option>
+          </select>
+          <div class="topnav__divider"></div>
+          <button class="topnav__icon-btn" aria-label="Notifications">
+            <span class="material-symbols-rounded">notifications</span>
+            <span class="topnav__badge">3</span>
+          </button>
+          <div class="topnav__avatar">AD</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- Summary tiles -->
+        <div class="stats-grid" style="margin-bottom:var(--space-6);">
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--success">
+              <span class="material-symbols-rounded">how_to_reg</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Present Today</div>
+              <div class="stat-card__value">786</div>
+              <div class="stat-card__trend stat-card__trend--up">93.4% of students</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--danger">
+              <span class="material-symbols-rounded">person_off</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Absent Today</div>
+              <div class="stat-card__value">41</div>
+              <div class="stat-card__trend stat-card__trend--down">4.9% of students</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--warning">
+              <span class="material-symbols-rounded">more_time</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Late Arrivals</div>
+              <div class="stat-card__value">15</div>
+              <div class="stat-card__trend stat-card__trend--neutral">1.8% of students</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--info">
+              <span class="material-symbols-rounded">bar_chart</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Monthly Average</div>
+              <div class="stat-card__value">91%</div>
+              <div class="stat-card__trend stat-card__trend--up">
+                <span class="material-symbols-rounded" style="font-size:14px;">trending_up</span>+3% vs last month
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-column layout: Record form + legend -->
+        <div class="attendance-top-grid">
+
+          <!-- Record Attendance Form -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Record Attendance</h3>
+                <p class="card-subtitle">Log today's attendance for a class</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="form-record-attendance" action="" method="post">
+                <div class="form-grid" style="margin-bottom:var(--space-5);">
+                  <div class="form-group">
+                    <label class="form-label" for="attn-course">Course <span class="required">*</span></label>
+                    <select id="attn-course" name="courseId" class="form-control" required>
+                      <option value="">Select course</option>
+                      <option>Mathematics — Grade 10</option>
+                      <option>Physical Science — Grade 10</option>
+                      <option>English Home Language</option>
+                      <option>Computer Applications Technology</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="attn-date">Date <span class="required">*</span></label>
+                    <input type="date" id="attn-date" name="date" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="attn-student">Student <span class="required">*</span></label>
+                    <select id="attn-student" name="studentId" class="form-control" required>
+                      <option value="">Select student</option>
+                      <option>Emma Nkosi — STU-2026-001</option>
+                      <option>Liam Sithole — STU-2026-002</option>
+                      <option>Amahle Molefe — STU-2025-047</option>
+                      <option>Kabelo Dlamini — STU-2024-112</option>
+                      <option>Zanele Mthembu — STU-2026-003</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="attn-status">Status <span class="required">*</span></label>
+                    <select id="attn-status" name="status" class="form-control" required>
+                      <option value="">Select status</option>
+                      <option value="PRESENT">Present</option>
+                      <option value="ABSENT">Absent</option>
+                      <option value="LATE">Late</option>
+                      <option value="EXCUSED">Excused</option>
+                    </select>
+                  </div>
+                  <div class="form-group form-grid-full">
+                    <label class="form-label" for="attn-notes">Notes</label>
+                    <input type="text" id="attn-notes" name="notes" class="form-control" placeholder="Optional notes (e.g. medical certificate)" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:var(--space-3);">
+                  <button type="reset" class="btn btn-secondary">
+                    <span class="material-symbols-rounded">restart_alt</span>
+                    Reset
+                  </button>
+                  <button type="submit" class="btn btn-primary" id="btn-record-attendance">
+                    <span class="material-symbols-rounded">save</span>
+                    Record Attendance
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Status Legend -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Status Reference</h3>
+            </div>
+            <div class="card-body">
+              <div class="attendance-legend">
+                <div class="attendance-legend__item">
+                  <div class="attn-status-dot attn-status-dot--present"></div>
+                  <div class="attendance-legend__text">
+                    <span class="attendance-legend__label">Present</span>
+                    <span class="attendance-legend__desc">Student attended the session on time</span>
+                  </div>
+                </div>
+                <div class="attendance-legend__item">
+                  <div class="attn-status-dot attn-status-dot--absent"></div>
+                  <div class="attendance-legend__text">
+                    <span class="attendance-legend__label">Absent</span>
+                    <span class="attendance-legend__desc">Student did not attend and no excuse provided</span>
+                  </div>
+                </div>
+                <div class="attendance-legend__item">
+                  <div class="attn-status-dot attn-status-dot--late"></div>
+                  <div class="attendance-legend__text">
+                    <span class="attendance-legend__label">Late</span>
+                    <span class="attendance-legend__desc">Student arrived after the session started</span>
+                  </div>
+                </div>
+                <div class="attendance-legend__item">
+                  <div class="attn-status-dot attn-status-dot--excused"></div>
+                  <div class="attendance-legend__text">
+                    <span class="attendance-legend__label">Excused</span>
+                    <span class="attendance-legend__desc">Absence approved with a valid reason</span>
+                  </div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <p class="text-muted text-sm">
+                Students below <strong>75% attendance</strong> are flagged for review and may be contacted by administration.
+              </p>
+            </div>
+          </div>
+
+        </div>
+        <!-- /attendance-top-grid -->
+
+        <!-- Attendance Records Table -->
+        <div class="card" style="margin-top:var(--space-5);">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Attendance Records</h2>
+              <p class="card-subtitle">Recent attendance entries across all courses</p>
+            </div>
+            <button class="btn btn-secondary btn-sm">
+              <span class="material-symbols-rounded">download</span>
+              Export
+            </button>
+          </div>
+
+          <!-- Toolbar -->
+          <div style="padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--clr-border);">
+            <div class="toolbar" style="margin-bottom:0;">
+              <div class="toolbar__search">
+                <span class="material-symbols-rounded toolbar__search-icon">search</span>
+                <input type="search" class="toolbar__search-input" id="attendanceSearch" placeholder="Search by student or course…" />
+              </div>
+              <input type="date" class="toolbar__filter" id="filterDate" aria-label="Filter by date" style="padding-right:var(--space-4);" />
+              <select class="toolbar__filter" id="filterAttnStatus" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option>Present</option>
+                <option>Absent</option>
+                <option>Late</option>
+                <option>Excused</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table id="attendanceTable">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Course</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm">EN</div>
+                      <span class="fw-medium">Emma Nkosi</span>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2026-001</td>
+                  <td>Mathematics</td>
+                  <td class="text-muted">30 Nov 2026</td>
+                  <td><span class="attn-badge attn-badge--present">Present</span></td>
+                  <td class="text-muted">—</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm">LS</div>
+                      <span class="fw-medium">Liam Sithole</span>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2026-002</td>
+                  <td>Mathematics</td>
+                  <td class="text-muted">30 Nov 2026</td>
+                  <td><span class="attn-badge attn-badge--absent">Absent</span></td>
+                  <td class="text-muted">No reason provided</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#F59E0B,#FCD34D);color:#92400E;">AM</div>
+                      <span class="fw-medium">Amahle Molefe</span>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2025-047</td>
+                  <td>Physical Science</td>
+                  <td class="text-muted">30 Nov 2026</td>
+                  <td><span class="attn-badge attn-badge--late">Late</span></td>
+                  <td class="text-muted">Arrived 10 min late</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#22C55E,#86EFAC);color:#14532d;">ZM</div>
+                      <span class="fw-medium">Zanele Mthembu</span>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2026-003</td>
+                  <td>English Home Language</td>
+                  <td class="text-muted">30 Nov 2026</td>
+                  <td><span class="attn-badge attn-badge--excused">Excused</span></td>
+                  <td class="text-muted">Medical appointment</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#EF4444,#FCA5A5);color:#7f1d1d;">KD</div>
+                      <span class="fw-medium">Kabelo Dlamini</span>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2024-112</td>
+                  <td>Computer Applications</td>
+                  <td class="text-muted">29 Nov 2026</td>
+                  <td><span class="attn-badge attn-badge--present">Present</span></td>
+                  <td class="text-muted">—</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span class="pagination__info">Showing 1–5 of 842 records</span>
+            <button class="page-btn" disabled>
+              <span class="material-symbols-rounded" style="font-size:16px;">chevron_left</span>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-btn" style="border:none;cursor:default;">…</span>
+            <button class="page-btn">169</button>
+            <button class="page-btn">
+              <span class="material-symbols-rounded" style="font-size:16px;">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>

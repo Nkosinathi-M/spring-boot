@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignments - Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/global.css" />
+    <link rel="stylesheet" href="../../css/academics.css" />
+  </head>
+
+  <body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ═══ SIDEBAR ═══════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo"><span>S</span></div>
+        <div class="sidebar__brand-text">
+          <span class="sidebar__brand-name">SMS</span>
+          <span class="sidebar__brand-sub">Management System</span>
+        </div>
+      </div>
+      <div class="sidebar__school-selector">
+        <span class="material-symbols-rounded sidebar__school-icon">school</span>
+        <span class="sidebar__school-name">Greenfield Academy</span>
+        <span class="material-symbols-rounded sidebar__school-icon">unfold_more</span>
+      </div>
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">Main</span>
+          <a href="../dashboard/dashboard.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">dashboard</span>
+            <span class="sidebar__nav-label">Dashboard</span>
+          </a>
+        </div>
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">People</span>
+          <a href="../students/students.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">groups</span>
+            <span class="sidebar__nav-label">Students</span>
+          </a>
+        </div>
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">Academics</span>
+          <a href="../courses/course.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">menu_book</span>
+            <span class="sidebar__nav-label">Courses</span>
+          </a>
+          <a href="assignment.html" class="sidebar__nav-link active">
+            <span class="material-symbols-rounded sidebar__nav-icon">assignment</span>
+            <span class="sidebar__nav-label">Assignments</span>
+          </a>
+          <a href="attendance.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">fact_check</span>
+            <span class="sidebar__nav-label">Attendance</span>
+          </a>
+          <a href="results.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">bar_chart</span>
+            <span class="sidebar__nav-label">Results</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__footer-links">
+          <a href="../account/setting.html" class="sidebar__footer-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">settings</span>
+            <span>Settings</span>
+          </a>
+          <a href="#" class="sidebar__footer-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">help</span>
+            <span>Help &amp; Support</span>
+          </a>
+        </div>
+        <div class="sidebar__user">
+          <div class="sidebar__user-avatar">AD</div>
+          <div class="sidebar__user-info">
+            <div class="sidebar__user-name">Admin User</div>
+            <div class="sidebar__user-role">Administrator</div>
+          </div>
+          <span class="material-symbols-rounded" style="font-size:18px;color:var(--clr-text-muted);">more_vert</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN AREA ══════════════════════════════════════════ -->
+    <div class="app-main">
+      <header class="topnav">
+        <button class="topnav__menu-btn" id="menuBtn" aria-label="Toggle sidebar">
+          <span class="material-symbols-rounded">menu</span>
+        </button>
+        <div class="topnav__left">
+          <nav class="topnav__breadcrumb" aria-label="Breadcrumb">
+            <a href="../dashboard/dashboard.html">Home</a>
+            <span class="topnav__breadcrumb-sep material-symbols-rounded" style="font-size:14px;">chevron_right</span>
+            <span>Assignments</span>
+          </nav>
+          <h1 class="topnav__page-title">Assignments</h1>
+        </div>
+        <div class="topnav__right">
+          <div class="topnav__search">
+            <span class="material-symbols-rounded topnav__search-icon">search</span>
+            <input type="search" class="topnav__search-input" placeholder="Search…" />
+          </div>
+          <select class="topnav__year-selector">
+            <option>2025 / 2026</option>
+            <option>2024 / 2025</option>
+          </select>
+          <div class="topnav__divider"></div>
+          <button class="topnav__icon-btn" aria-label="Notifications">
+            <span class="material-symbols-rounded">notifications</span>
+            <span class="topnav__badge">3</span>
+          </button>
+          <div class="topnav__avatar">AD</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- Overview stat tiles -->
+        <div class="stats-grid" style="margin-bottom:var(--space-6);">
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--primary">
+              <span class="material-symbols-rounded">assignment</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Total Assignments</div>
+              <div class="stat-card__value">64</div>
+              <div class="stat-card__trend stat-card__trend--neutral">This term</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--warning">
+              <span class="material-symbols-rounded">pending_actions</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Open / Due Soon</div>
+              <div class="stat-card__value">18</div>
+              <div class="stat-card__trend stat-card__trend--warning">
+                <span class="material-symbols-rounded" style="font-size:14px;">schedule</span>
+                Within 7 days
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--success">
+              <span class="material-symbols-rounded">assignment_turned_in</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Submissions Today</div>
+              <div class="stat-card__value">47</div>
+              <div class="stat-card__trend stat-card__trend--up">
+                <span class="material-symbols-rounded" style="font-size:14px;">trending_up</span>+12 vs yesterday
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--danger">
+              <span class="material-symbols-rounded">assignment_late</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Overdue</div>
+              <div class="stat-card__value">7</div>
+              <div class="stat-card__trend stat-card__trend--down">
+                <span class="material-symbols-rounded" style="font-size:14px;">trending_down</span>Needs attention
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assignment table card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Assignment Register</h2>
+              <p class="card-subtitle">All assignments across all courses this term</p>
+            </div>
+            <button class="btn btn-primary" id="btn-add-assignment">
+              <span class="material-symbols-rounded">add</span>
+              New Assignment
+            </button>
+          </div>
+
+          <!-- Toolbar -->
+          <div style="padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--clr-border);">
+            <div class="toolbar" style="margin-bottom:0;">
+              <div class="toolbar__search">
+                <span class="material-symbols-rounded toolbar__search-icon">search</span>
+                <input type="search" class="toolbar__search-input" id="assignmentSearch" placeholder="Search by title or course…" />
+              </div>
+              <select class="toolbar__filter" id="filterCourse" aria-label="Filter by course">
+                <option value="">All Courses</option>
+                <option>Mathematics</option>
+                <option>Physical Science</option>
+                <option>English HL</option>
+                <option>Computer Applications</option>
+                <option>History</option>
+              </select>
+              <select class="toolbar__filter" id="filterType" aria-label="Filter by type">
+                <option value="">All Types</option>
+                <option>Homework</option>
+                <option>Test</option>
+                <option>Exam</option>
+                <option>Project</option>
+              </select>
+              <select class="toolbar__filter" id="filterAssignStatus" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option>Open</option>
+                <option>Closed</option>
+                <option>Upcoming</option>
+                <option>Overdue</option>
+              </select>
+              <div class="toolbar__right">
+                <button class="btn btn-secondary btn-sm">
+                  <span class="material-symbols-rounded">download</span>
+                  Export
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-container">
+            <table id="assignmentsTable">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Course</th>
+                  <th>Type</th>
+                  <th>Assigned Date</th>
+                  <th>Due Date</th>
+                  <th>Max Marks</th>
+                  <th>Submissions</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="assign-cell">
+                      <div class="assign-cell__icon assign-type--test">
+                        <span class="material-symbols-rounded">quiz</span>
+                      </div>
+                      <span class="assign-cell__title">Chapter 4 — Trigonometry Test</span>
+                    </div>
+                  </td>
+                  <td><a href="../courses/course-details.html" class="text-primary fw-medium">Mathematics</a></td>
+                  <td><span class="badge badge-info">Test</span></td>
+                  <td class="text-muted">25 Nov 2026</td>
+                  <td>
+                    <div class="due-date due-date--soon">
+                      <span class="material-symbols-rounded" style="font-size:14px;">schedule</span>
+                      05 Dec 2026
+                    </div>
+                  </td>
+                  <td>100</td>
+                  <td>
+                    <div class="submission-progress">
+                      <span class="submission-progress__count">102 / 142</span>
+                      <div class="submission-progress__bar">
+                        <div class="submission-progress__fill" style="width:72%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-warning"><span class="badge-dot"></span>Open</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="View submissions">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="assign-cell">
+                      <div class="assign-cell__icon assign-type--exam">
+                        <span class="material-symbols-rounded">history_edu</span>
+                      </div>
+                      <span class="assign-cell__title">Term 3 Final Examination</span>
+                    </div>
+                  </td>
+                  <td><a href="../courses/course-details.html" class="text-primary fw-medium">Mathematics</a></td>
+                  <td><span class="badge badge-danger">Exam</span></td>
+                  <td class="text-muted">01 Dec 2026</td>
+                  <td>
+                    <div class="due-date due-date--upcoming">
+                      <span class="material-symbols-rounded" style="font-size:14px;">event</span>
+                      12 Dec 2026
+                    </div>
+                  </td>
+                  <td>150</td>
+                  <td>
+                    <div class="submission-progress">
+                      <span class="submission-progress__count">0 / 142</span>
+                      <div class="submission-progress__bar">
+                        <div class="submission-progress__fill" style="width:0%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-neutral"><span class="badge-dot"></span>Upcoming</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="View">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="assign-cell">
+                      <div class="assign-cell__icon assign-type--homework">
+                        <span class="material-symbols-rounded">edit_note</span>
+                      </div>
+                      <span class="assign-cell__title">Algebra Homework — Set 7</span>
+                    </div>
+                  </td>
+                  <td><a href="../courses/course-details.html" class="text-primary fw-medium">Mathematics</a></td>
+                  <td><span class="badge badge-primary">Homework</span></td>
+                  <td class="text-muted">18 Nov 2026</td>
+                  <td>
+                    <div class="due-date due-date--closed">
+                      <span class="material-symbols-rounded" style="font-size:14px;">check_circle</span>
+                      22 Nov 2026
+                    </div>
+                  </td>
+                  <td>20</td>
+                  <td>
+                    <div class="submission-progress">
+                      <span class="submission-progress__count">139 / 142</span>
+                      <div class="submission-progress__bar">
+                        <div class="submission-progress__fill submission-progress__fill--success" style="width:98%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-success"><span class="badge-dot"></span>Closed</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="View">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="assign-cell">
+                      <div class="assign-cell__icon assign-type--project">
+                        <span class="material-symbols-rounded">science</span>
+                      </div>
+                      <span class="assign-cell__title">Lab Report — Chemical Reactions</span>
+                    </div>
+                  </td>
+                  <td><a href="../courses/course-details.html" class="text-primary fw-medium">Physical Science</a></td>
+                  <td><span class="badge badge-warning" style="background:#FEF3C7;color:#92400E;">Project</span></td>
+                  <td class="text-muted">10 Nov 2026</td>
+                  <td>
+                    <div class="due-date due-date--overdue">
+                      <span class="material-symbols-rounded" style="font-size:14px;">warning</span>
+                      28 Nov 2026
+                    </div>
+                  </td>
+                  <td>50</td>
+                  <td>
+                    <div class="submission-progress">
+                      <span class="submission-progress__count">121 / 138</span>
+                      <div class="submission-progress__bar">
+                        <div class="submission-progress__fill submission-progress__fill--warning" style="width:88%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-danger"><span class="badge-dot"></span>Overdue</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="View">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="assign-cell">
+                      <div class="assign-cell__icon assign-type--homework">
+                        <span class="material-symbols-rounded">edit_note</span>
+                      </div>
+                      <span class="assign-cell__title">Essay — The Apartheid Era</span>
+                    </div>
+                  </td>
+                  <td><a href="../courses/course-details.html" class="text-primary fw-medium">English HL</a></td>
+                  <td><span class="badge badge-primary">Homework</span></td>
+                  <td class="text-muted">22 Nov 2026</td>
+                  <td>
+                    <div class="due-date due-date--soon">
+                      <span class="material-symbols-rounded" style="font-size:14px;">schedule</span>
+                      03 Dec 2026
+                    </div>
+                  </td>
+                  <td>30</td>
+                  <td>
+                    <div class="submission-progress">
+                      <span class="submission-progress__count">88 / 210</span>
+                      <div class="submission-progress__bar">
+                        <div class="submission-progress__fill" style="width:42%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-warning"><span class="badge-dot"></span>Open</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-ghost btn-icon" title="View">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Edit">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <span class="pagination__info">Showing 1–5 of 64 assignments</span>
+            <button class="page-btn" disabled>
+              <span class="material-symbols-rounded" style="font-size:16px;">chevron_left</span>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-btn" style="border:none;cursor:default;">…</span>
+            <button class="page-btn">13</button>
+            <button class="page-btn">
+              <span class="material-symbols-rounded" style="font-size:16px;">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>

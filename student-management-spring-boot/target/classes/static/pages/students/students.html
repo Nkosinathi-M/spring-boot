@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Students - Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/global.css" />
+    <link rel="stylesheet" href="../../css/students.css" />
+  </head>
+
+  <body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ═══ SIDEBAR ═══════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo"><span>S</span></div>
+        <div class="sidebar__brand-text">
+          <span class="sidebar__brand-name">SMS</span>
+          <span class="sidebar__brand-sub">Management System</span>
+        </div>
+      </div>
+      <div class="sidebar__school-selector">
+        <span class="material-symbols-rounded sidebar__school-icon">school</span>
+        <span class="sidebar__school-name">Greenfield Academy</span>
+        <span class="material-symbols-rounded sidebar__school-icon">unfold_more</span>
+      </div>
+      <nav class="sidebar__nav" aria-label="Main navigation">
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">Main</span>
+          <a href="../dashboard/dashboard.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">dashboard</span>
+            <span class="sidebar__nav-label">Dashboard</span>
+          </a>
+        </div>
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">People</span>
+          <a href="students.html" class="sidebar__nav-link active">
+            <span class="material-symbols-rounded sidebar__nav-icon">groups</span>
+            <span class="sidebar__nav-label">Students</span>
+          </a>
+        </div>
+        <div class="sidebar__nav-section">
+          <span class="sidebar__nav-section-title">Academics</span>
+          <a href="../courses/course.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">menu_book</span>
+            <span class="sidebar__nav-label">Courses</span>
+          </a>
+          <a href="../academics/assignment.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">assignment</span>
+            <span class="sidebar__nav-label">Assignments</span>
+          </a>
+          <a href="../academics/attendance.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">fact_check</span>
+            <span class="sidebar__nav-label">Attendance</span>
+          </a>
+          <a href="../academics/results.html" class="sidebar__nav-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">bar_chart</span>
+            <span class="sidebar__nav-label">Results</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__footer-links">
+          <a href="../account/setting.html" class="sidebar__footer-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">settings</span>
+            <span>Settings</span>
+          </a>
+          <a href="#" class="sidebar__footer-link">
+            <span class="material-symbols-rounded sidebar__nav-icon">help</span>
+            <span>Help &amp; Support</span>
+          </a>
+        </div>
+        <div class="sidebar__user">
+          <div class="sidebar__user-avatar">AD</div>
+          <div class="sidebar__user-info">
+            <div class="sidebar__user-name">Admin User</div>
+            <div class="sidebar__user-role">Administrator</div>
+          </div>
+          <span class="material-symbols-rounded" style="font-size:18px;color:var(--clr-text-muted);">more_vert</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN AREA ══════════════════════════════════════════ -->
+    <div class="app-main">
+      <header class="topnav">
+        <button class="topnav__menu-btn" id="menuBtn" aria-label="Toggle sidebar">
+          <span class="material-symbols-rounded">menu</span>
+        </button>
+        <div class="topnav__left">
+          <nav class="topnav__breadcrumb" aria-label="Breadcrumb">
+            <a href="../dashboard/dashboard.html">Home</a>
+            <span class="topnav__breadcrumb-sep material-symbols-rounded" style="font-size:14px;">chevron_right</span>
+            <span>Students</span>
+          </nav>
+          <h1 class="topnav__page-title">Students</h1>
+        </div>
+        <div class="topnav__right">
+          <div class="topnav__search">
+            <span class="material-symbols-rounded topnav__search-icon">search</span>
+            <input type="search" class="topnav__search-input" placeholder="Search…" />
+          </div>
+          <select class="topnav__year-selector">
+            <option>2025 / 2026</option>
+            <option>2024 / 2025</option>
+          </select>
+          <div class="topnav__divider"></div>
+          <button class="topnav__icon-btn" aria-label="Notifications">
+            <span class="material-symbols-rounded">notifications</span>
+            <span class="topnav__badge">3</span>
+          </button>
+          <div class="topnav__avatar">AD</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- Overview stat tiles -->
+        <div class="stats-grid" style="margin-bottom:var(--space-6);">
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--primary">
+              <span class="material-symbols-rounded">groups</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Total Students</div>
+              <div class="stat-card__value">842</div>
+              <div class="stat-card__trend stat-card__trend--up">
+                <span class="material-symbols-rounded" style="font-size:14px;">trending_up</span>+12 this month
+              </div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--success">
+              <span class="material-symbols-rounded">how_to_reg</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Active</div>
+              <div class="stat-card__value">798</div>
+              <div class="stat-card__trend stat-card__trend--neutral">94.8% of total</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--warning">
+              <span class="material-symbols-rounded">pending</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Pending Review</div>
+              <div class="stat-card__value">28</div>
+              <div class="stat-card__trend stat-card__trend--neutral">Requires action</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__icon stat-card__icon--danger">
+              <span class="material-symbols-rounded">person_off</span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__label">Inactive</div>
+              <div class="stat-card__value">16</div>
+              <div class="stat-card__trend stat-card__trend--down">
+                <span class="material-symbols-rounded" style="font-size:14px;">trending_down</span>−3 this month
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Student Records</h2>
+              <p class="card-subtitle">All enrolled students — Greenfield Academy</p>
+            </div>
+            <a href="add-student.html" class="btn btn-primary">
+              <span class="material-symbols-rounded">person_add</span>
+              Add Student
+            </a>
+          </div>
+
+          <!-- Toolbar -->
+          <div style="padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--clr-border);">
+            <div class="toolbar" style="margin-bottom:0;">
+              <div class="toolbar__search">
+                <span class="material-symbols-rounded toolbar__search-icon">search</span>
+                <input type="search" class="toolbar__search-input" id="studentSearch" placeholder="Search by name or ID…" />
+              </div>
+              <select class="toolbar__filter" id="filterGrade" aria-label="Filter by grade">
+                <option value="">All Grades</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+                <option>Grade 10</option>
+                <option>Grade 11</option>
+                <option>Grade 12</option>
+              </select>
+              <select class="toolbar__filter" id="filterStatus" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>Pending</option>
+              </select>
+              <div class="toolbar__right">
+                <button class="btn btn-secondary btn-sm">
+                  <span class="material-symbols-rounded">filter_list</span>
+                  Filter
+                </button>
+                <button class="btn btn-secondary btn-sm">
+                  <span class="material-symbols-rounded">download</span>
+                  Export
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-container">
+            <table id="studentsTable">
+              <thead>
+                <tr>
+                  <th>
+                    <input type="checkbox" class="form-check-input" id="selectAll" aria-label="Select all" />
+                  </th>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Grade</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Enrolled</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm">EN</div>
+                      <div class="student-cell__info">
+                        <span class="student-cell__name">Emma Nkosi</span>
+                        <span class="student-cell__id">STU-2026-001</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2026-001</td>
+                  <td>Grade 10</td>
+                  <td class="text-muted">emma.nkosi@student.ac.za</td>
+                  <td class="text-muted">+27 71 234 5678</td>
+                  <td><span class="badge badge-success"><span class="badge-dot"></span>Active</span></td>
+                  <td class="text-muted">01 Nov 2026</td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="student-profile.html" class="btn btn-ghost btn-icon" title="View profile">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </a>
+                      <button class="btn btn-ghost btn-icon" title="Edit student">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete student" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm">LS</div>
+                      <div class="student-cell__info">
+                        <span class="student-cell__name">Liam Sithole</span>
+                        <span class="student-cell__id">STU-2026-002</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2026-002</td>
+                  <td>Grade 11</td>
+                  <td class="text-muted">liam.sithole@student.ac.za</td>
+                  <td class="text-muted">+27 82 345 6789</td>
+                  <td><span class="badge badge-success"><span class="badge-dot"></span>Active</span></td>
+                  <td class="text-muted">15 Jan 2025</td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="student-profile.html" class="btn btn-ghost btn-icon" title="View profile">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </a>
+                      <button class="btn btn-ghost btn-icon" title="Edit student">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete student" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#F59E0B,#FCD34D);color:#92400E;">AM</div>
+                      <div class="student-cell__info">
+                        <span class="student-cell__name">Amahle Molefe</span>
+                        <span class="student-cell__id">STU-2025-047</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2025-047</td>
+                  <td>Grade 9</td>
+                  <td class="text-muted">amahle.m@student.ac.za</td>
+                  <td class="text-muted">+27 60 456 7890</td>
+                  <td><span class="badge badge-warning"><span class="badge-dot"></span>Pending</span></td>
+                  <td class="text-muted">03 Feb 2025</td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="student-profile.html" class="btn btn-ghost btn-icon" title="View profile">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </a>
+                      <button class="btn btn-ghost btn-icon" title="Edit student">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete student" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#EF4444,#FCA5A5);color:#7f1d1d;">KD</div>
+                      <div class="student-cell__info">
+                        <span class="student-cell__name">Kabelo Dlamini</span>
+                        <span class="student-cell__id">STU-2024-112</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2024-112</td>
+                  <td>Grade 12</td>
+                  <td class="text-muted">kabelo.d@student.ac.za</td>
+                  <td class="text-muted">+27 76 567 8901</td>
+                  <td><span class="badge badge-danger"><span class="badge-dot"></span>Inactive</span></td>
+                  <td class="text-muted">10 Jan 2024</td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="student-profile.html" class="btn btn-ghost btn-icon" title="View profile">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </a>
+                      <button class="btn btn-ghost btn-icon" title="Edit student">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete student" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td>
+                    <div class="student-cell">
+                      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#22C55E,#86EFAC);color:#14532d;">ZM</div>
+                      <div class="student-cell__info">
+                        <span class="student-cell__name">Zanele Mthembu</span>
+                        <span class="student-cell__id">STU-2026-003</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-muted">STU-2026-003</td>
+                  <td>Grade 8</td>
+                  <td class="text-muted">zanele.m@student.ac.za</td>
+                  <td class="text-muted">+27 83 678 9012</td>
+                  <td><span class="badge badge-success"><span class="badge-dot"></span>Active</span></td>
+                  <td class="text-muted">02 Nov 2026</td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="student-profile.html" class="btn btn-ghost btn-icon" title="View profile">
+                        <span class="material-symbols-rounded" style="font-size:18px;">visibility</span>
+                      </a>
+                      <button class="btn btn-ghost btn-icon" title="Edit student">
+                        <span class="material-symbols-rounded" style="font-size:18px;">edit</span>
+                      </button>
+                      <button class="btn btn-ghost btn-icon" title="Delete student" style="color:var(--clr-danger);">
+                        <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <span class="pagination__info">Showing 1–5 of 842 students</span>
+            <button class="page-btn" disabled>
+              <span class="material-symbols-rounded" style="font-size:16px;">chevron_left</span>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-btn" style="border:none;cursor:default;">…</span>
+            <button class="page-btn">169</button>
+            <button class="page-btn">
+              <span class="material-symbols-rounded" style="font-size:16px;">chevron_right</span>
+            </button>
+          </div>
+
+        </div>
+        <!-- /card -->
+
+      </main>
+    </div>
+
+    <script src="../../js/students.js"></script>
+  </body>
+</html>

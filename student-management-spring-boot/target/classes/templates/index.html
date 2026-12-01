@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="refresh" content="0; url=pages/account/login.html" />
+    <title>Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background-color: #F5F6FA;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        color: #20283A;
+      }
+      .splash {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+      .splash__logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #5554C7, #7876D4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .splash__title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #20283A;
+      }
+      .splash__sub {
+        font-size: 0.875rem;
+        color: #788196;
+      }
+      .splash__link {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: #5554C7;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .splash__link:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="splash">
+      <div class="splash__logo">S</div>
+      <p class="splash__title">Student Management System</p>
+      <p class="splash__sub">Redirecting to login…</p>
+      <a href="../static/pages/account/login.html" class="splash__link">Click here if not redirected</a>
+    </div>
+  </body>
+</html>
