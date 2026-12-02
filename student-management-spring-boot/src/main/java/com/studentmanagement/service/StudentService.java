@@ -28,7 +28,7 @@ public class StudentService
 
     // Retrieve by Student Email
     public Optional<Student> getStudentByEmail(String studentEmail){
-        return studentRepository.findByStudentEmail(studentEmail);
+        return studentRepository.findByEmail(studentEmail);
     }
 
     // Save Student
