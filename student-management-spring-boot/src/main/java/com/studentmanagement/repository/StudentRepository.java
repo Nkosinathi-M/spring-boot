@@ -15,7 +15,7 @@ public interface StudentRepository extends JpaRepository<Student, Long>
 
     //void addStudent(Student student);
     //List<Student> findByStudentID(Long studentID);
-    Optional<Student> findByStudentEmail(String studentEmail);
+    Optional<Student> findByEmail(String studentEmail);
     //List<Student> findAll();
     //void deleteByStudentEmail(String studentEmail);
 }
